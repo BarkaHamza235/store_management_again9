@@ -1,0 +1,422 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Caisse Store Manager{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-3">
+
+  <!-- En-tête -->
+  <div class="d-flex justify-content-between align-items-center mb-4 glass p-3">
+    <h2>
+      <i class="fas fa-cash-register"></i>
+      Caisse Store Manager<br>
+      <small class="subtitle">Interface point de vente</small>
+    </h2>
+    <div class="d-flex align-items-center ms-auto" style="gap: 1rem;">
+      <div class="text-center">
+        <i class="fas fa-user-circle" style="font-size: 2rem; display: block; margin-bottom: 0.25rem;"></i>
+        <span class="d-block">{{ request.user.get_full_name }}</span>
+        <small class="text-muted d-block">{{ user_role }}</small>
+      </div>
+      <a href="{% url 'accounts:logout' %}" class="btn btn-danger">Déconnexion</a>
+    </div>
+  </div>
+
+  <style>
+    .subtitle {
+      display: block;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #333;
+      margin-top: 0.25rem;
+    }
+  </style>
+
+  <div class="row">
+    <!-- Colonne Recherche + Produits -->
+    <div class="col-lg-8">
+      <div class="glass p-3 mb-4">
+        <h5><i class="fas fa-search"></i> Recherche de produits</h5>
+
+        <!-- Formulaire de recherche -->
+        <form method="get" class="mb-3">
+          <div class="input-group">
+            <input
+              id="product-search"
+              name="q"
+              type="text"
+              class="form-control"
+              placeholder="Rechercher un produit par nom…"
+              value="{{ search_query|default:'' }}"
+            >
+            <button type="submit" id="search-btn" class="btn btn-primary">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Sélecteur catégories + Appliquer + Message alignés -->
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <form method="get" class="d-flex align-items-start mb-0">
+            {% if search_query %}
+              <input type="hidden" name="q" value="{{ search_query }}">
+            {% endif %}
+            <select
+              id="category-select"
+              name="category"
+              class="form-control form-control-sm me-2"
+              style="max-width:62%; height: calc(1.8125rem + 2px);"
+            >
+              <option value="">Toutes les catégories &#x25BE;</option>
+              {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if cat.id|stringformat:'s' == selected_category %}selected{% endif %}>{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">
+              <i class="fas fa-filter"></i> Appliquer
+            </button>
+          </form>
+          {% if search_query or selected_category %}
+            <div>
+              <small class="text-info">
+                <i class="fas fa-info-circle"></i>
+                {% if search_query and selected_category %}
+                  Résultats pour : "<strong>{{ search_query }}</strong>" et catégorie "<strong>
+                    {% for cat in categories %}
+                      {% if cat.id|stringformat:'s' == selected_category %}{{ cat.name }}{% endif %}
+                    {% endfor %}
+                  </strong>"
+                {% elif search_query %}
+                  Résultats pour : "<strong>{{ search_query }}</strong>"
+                {% elif selected_category %}
+                  Catégorie : "<strong>
+                    {% for cat in categories %}
+                      {% if cat.id|stringformat:'s' == selected_category %}{{ cat.name }}{% endif %}
+                    {% endfor %}
+                  </strong>"
+                {% endif %}
+                <a href="{% url 'core:caisse' %}" class="btn btn-outline-secondary btn-sm ms-2">
+                  <i class="fas fa-times"></i> Tout effacer
+                </a>
+              </small>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Liste des produits -->
+        <div id="product-list" class="row g-3">
+          {% for p in products_page %}
+            <div class="col-md-4">
+              <div class="card h-100 text-center">
+                <div class="card-body d-flex flex-column align-items-center">
+                  {% if p.image %}
+                    <div class="product-img-circle mb-2">
+                      <img src="{{ p.image.url }}" alt="{{ p.name }}">
+                    </div>
+                  {% else %}
+                    <div class="product-img-circle mb-2 d-flex align-items-center justify-content-center bg-light text-muted">
+                      Pas d'image
+                    </div>
+                  {% endif %}
+                  <h6 class="card-title">{{ p.name }}</h6>
+                  <p class="card-text mb-1">{{ p.price }} €</p>
+                  <div class="d-flex align-items-center w-100 mt-auto">
+                    <button
+                      type="button"
+                      class="add-to-cart btn btn-sm btn-outline-primary flex-grow-1 me-2"
+                      data-sku="{{ p.pk }}"
+                      data-name="{{ p.name }}"
+                      data-price="{{ p.price }}"
+                      data-stock="{{ p.stock_quantity }}"
+                    >
+                      <i class="fas fa-cart-plus"></i> Ajouter
+                    </button>
+                    <div class="stock-indicator d-flex align-items-center" id="stock-{{ p.pk }}">
+                      {% if p.stock_quantity > 10 %}
+                        <i class="fas fa-boxes text-success me-1"></i>
+                        <small class="text-success fw-bold">{{ p.stock_quantity }}</small>
+                      {% elif p.stock_quantity > 3 %}
+                        <i class="fas fa-box text-warning me-1"></i>
+                        <small class="text-warning fw-bold">{{ p.stock_quantity }}</small>
+                      {% elif p.stock_quantity > 0 %}
+                        <i class="fas fa-exclamation-triangle text-danger me-1"></i>
+                        <small class="text-danger fw-bold">{{ p.stock_quantity }}</small>
+                      {% else %}
+                        <i class="fas fa-times-circle text-secondary me-1"></i>
+                        <small class="text-secondary">0</small>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% empty %}
+            <div class="col-12 text-center text-muted py-5">
+              <i class="fas fa-box-open fa-3x mb-2"></i>
+              <div>
+                {% if search_query %}
+                  Aucun produit trouvé pour "{{ search_query }}"
+                {% elif selected_category %}
+                  Aucun produit disponible dans cette catégorie
+                {% else %}
+                  Pas de produits disponibles
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+
+        <!-- Pagination avec conservation des filtres -->
+        {% if products_page.has_other_pages %}
+          <nav aria-label="Pagination produits" class="mt-3">
+            <ul class="pagination justify-content-center">
+              {% if products_page.has_previous %}
+                <li class="page-item">
+                  <a class="page-link"
+                    href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ products_page.previous_page_number }}">
+                    &laquo;
+                  </a>
+                </li>
+              {% else %}
+                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+              {% endif %}
+
+              {% for num in products_page.paginator.page_range %}
+                {% if products_page.number == num %}
+                  <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                {% else %}
+                  <li class="page-item">
+                    <a class="page-link"
+                       href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ num }}">
+                      {{ num }}
+                    </a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+
+              {% if products_page.has_next %}
+                <li class="page-item">
+                  <a class="page-link"
+                    href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ products_page.next_page_number }}">
+                    &raquo;
+                  </a>
+                </li>
+              {% else %}
+                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Colonne Panier -->
+    <div class="col-lg-4">
+      <div class="glass p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">
+            <i class="fas fa-shopping-cart"></i>
+            Panier <span id="cart-count" class="badge bg-primary">0</span>
+          </h5>
+          <button id="empty-cart" type="button" class="btn btn-outline-danger btn-sm">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+        <ul id="cart-items" class="list-group mb-3">
+          <li class="list-group-item text-center text-muted">
+            Le panier est vide<br>Ajoutez des produits pour commencer
+          </li>
+        </ul>
+        <div class="d-flex justify-content-between"><span>Sous-total:</span><span id="cart-subtotal">0.00 €</span></div>
+        <div class="d-flex justify-content-between"><span>TVA (20%):</span><span id="cart-tax">0.00 €</span></div>
+        <div class="d-flex justify-content-between mb-3"><strong>Total:</strong><strong id="cart-total">0.00 €</strong></div>
+        <div class="mb-3">
+          <label class="form-label">Mode de paiement</label>
+          <div class="btn-group w-100" role="group">
+            <input type="radio" class="btn-check" name="payment_mode" id="pay-cash" value="CASH" checked>
+            <label class="btn btn-outline-success" for="pay-cash"><i class="fas fa-money-bill-wave"></i> Espèces</label>
+            <input type="radio" class="btn-check" name="payment_mode" id="pay-card" value="CARD">
+            <label class="btn btn-outline-primary" for="pay-card"><i class="fas fa-credit-card"></i> Carte</label>
+          </div>
+        </div>
+        <div id="cash-fields" class="mb-3">
+          <label class="form-label">Espèces reçues</label>
+          <input id="cash-received" type="number" min="0" step="0.01" class="form-control" placeholder="0.00">
+        </div>
+        <button id="finalize-sale" type="button" class="btn btn-success w-100 mb-2" disabled>
+          <i class="fas fa-check-circle"></i> Finaliser la vente
+        </button>
+        <button id="generate-invoice" type="button" class="btn btn-outline-secondary w-100 mb-2" disabled>
+          <i class="fas fa-file-invoice"></i> Générer facture
+        </button>
+        <button id="print-invoice" type="button" class="btn btn-outline-secondary w-100 mb-2" disabled>
+          <i class="fas fa-print"></i> Imprimer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="glass p-3 text-center mt-4">
+    <small class="text-muted">
+      Copyright <strong>©</strong> 2025 <strong>BHB-Magasin</strong>•All Rights Reserved | 
+      Développé par <strong>Hamza Barka</strong>• Version 1.0
+    </small>
+  </footer>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Cercle pour l'image produit */
+  .product-img-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #667eea;
+  }
+  .product-img-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Couleur de fond et bordure des cartes produits */
+  #product-list .card {
+    background-color: #fff5f0;
+    border: 1px solid #ffd6cc;
+    transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s;
+  }
+
+  /* Effet au survol */
+  #product-list .card:hover {
+    background-color: #ffe8e0;
+    border-color: #ffb3a7;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+
+  /* Texte dans les cartes pour meilleur contraste */
+  #product-list .card-title {
+    color: #1e3a8a;
+  }
+
+  /* Prix en vert foncé */
+  #product-list .card-text {
+    color: #2f855a;
+    font-weight: 600;
+  }
+
+  /* Animations pour les toasts */
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+  }
+
+  .stock-alert {
+    border-left: 4px solid;
+  }
+
+  .alert-danger {
+    border-left-color: #dc3545 !important;
+  }
+
+  .alert-success {
+    border-left-color: #28a745 !important;
+  }
+
+  .alert-warning {
+    border-left-color: #ffc107 !important;
+  }
+  /* Animations pour les alertes */
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+  }
+
+  /* Style des alertes toast */
+  .stock-alert {
+    border-left: 4px solid;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    min-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.3s ease;
+  }
+  .stock-alert.alert-danger { border-left-color: #dc3545 !important; }
+  .stock-alert.alert-success { border-left-color: #28a745 !important; }
+  .stock-alert.alert-warning { border-left-color: #ffc107 !important; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Toast Élégant de Confirmation -->
+<div 
+     id="invoice-toast" 
+     class="toast align-items-center text-white bg-primary border-0 position-fixed" 
+     role="alert" 
+     aria-live="assertive" 
+     aria-atomic="true"
+     style="top: 1rem; right: 1rem; min-width:200px; display:none; z-index:1055;"
+     data-bs-delay="10000">
+  <div class="d-flex">
+    <div class="toast-body mx-auto">
+      🎉 Facture générée avec succès !
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/caisse.js' %}"></script>
+
+<!-- Modal Facture -->
+<div class="modal fade" id="invoiceModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fas fa-file-invoice"></i>
+          N° facture: <span id="modal-invoice-number"></span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-2">
+          <div class="col-md-4"><strong>Date :</strong> <span id="modal-invoice-date"></span></div>
+          <div class="col-md-4"><strong>Client :</strong> <span id="modal-invoice-customer"></span></div>
+          <div class="col-md-4"><strong>Caissier :</strong> <span id="modal-invoice-cashier"></span></div>
+        </div>
+        <hr>
+        <table class="table">
+          <thead class="table-light">
+            <tr>
+              <th>Produit</th>
+              <th class="text-center">Qté</th>
+              <th class="text-end">PU (€)</th>
+              <th class="text-end">Total (€)</th>
+            </tr>
+          </thead>
+          <tbody id="modal-invoice-items"></tbody>
+        </table>
+        <div class="row">
+          <div class="col-8"></div>
+          <div class="col-4 text-end">
+            <strong>Total : <span id="modal-invoice-total"></span> €</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if has_sales %}Archiver{% else %}Supprimer{% endif %} Produit{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-{% if has_sales %}warning{% else %}danger{% endif %} text-white">
+          <h5 class="card-title mb-0">
+            <i class="fas fa-{% if has_sales %}archive{% else %}trash{% endif %} me-2"></i>
+            {% if has_sales %}Archiver{% else %}Supprimer{% endif %} {{ product.name }}
+          </h5>
+        </div>
+        <div class="card-body">
+          {% if has_sales %}
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              Ce produit est lié à <strong>{{ sale_count }}</strong> vente(s). 
+              Il sera <strong>archivé</strong> au lieu d'être supprimé.
+            </div>
+            <p>Voulez-vous archiver <strong>{{ product.name }}</strong> ?</p>
+            <small class="text-muted">« Le produit ne sera plus actif dans la liste, mais l’historique des ventes sera préservé. »<br>« Supprimez toutes les ventes liées à ce produit avant de le supprimer définitivement. »</small>
+          {% else %}
+            <p>Voulez-vous vraiment supprimer définitivement <strong>{{ product.name }}</strong> ?</p>
+            <small class="text-danger">Cette action est irréversible.</small>
+          {% endif %}
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+          <a href="{% url 'accounts:product_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Annuler
+          </a>
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-{% if has_sales %}warning{% else %}danger{% endif %}">
+              <i class="fas fa-{% if has_sales %}archive{% else %}trash-alt{% endif %} me-1"></i>
+              {% if has_sales %}Oui, archiver{% else %}Oui, supprimer{% endif %}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+  {% if object %}Modifier Produit{% else %}Ajouter Produit{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .form-container {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    color: #fff;
+  }
+  .form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .form-col {
+    flex: 1;
+  }
+  .btn-submit {
+    background: #4e73df;
+    border: none;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover {
+    background: #2e59d9;
+  }
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    margin-left: 1rem;
+    text-decoration: none;
+  }
+  .form-file {
+    margin-top: 1rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container form-container">
+  <h1 class="mb-4">
+    {% if object %}Modifier Produit{% else %}Ajouter Produit{% endif %}
+  </h1>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Ligne 1 : Nom et Catégorie -->
+    <div class="form-row">
+      <div class="form-col">
+        {{ form.name|as_crispy_field }}
+      </div>
+      <div class="form-col">
+        {{ form.category|as_crispy_field }}
+      </div>
+    </div>
+
+    <!-- Ligne 2 : Prix et Stock -->
+    <div class="form-row">
+      <div class="form-col">
+        {{ form.price|as_crispy_field }}
+      </div>
+      <div class="form-col">
+        {{ form.stock_quantity|as_crispy_field }}
+      </div>
+    </div>
+
+    <!-- Ligne 3 : Statut -->
+    <div class="form-row">
+      <div class="form-col">
+        {{ form.status|as_crispy_field }}
+      </div>
+    </div>
+
+    <!-- Ligne 4 : Description -->
+    <div class="form-row">
+      <div class="form-col">
+        {{ form.description|as_crispy_field }}
+      </div>
+    </div>
+
+    <!-- Ligne 5 : Image -->
+    <div class="form-row form-file">
+      <div class="form-col">
+        {{ form.image|as_crispy_field }}
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="text-end mt-4">
+      <button type="submit" class="btn-submit">
+        {% if object %}Sauvegarder{% else %}Créer{% endif %}
+      </button>
+      <a href="{% url 'accounts:product_list' %}" class="btn-cancel">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

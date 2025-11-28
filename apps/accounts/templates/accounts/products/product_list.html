@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Gestion des Produits{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 mt-5">
+  <!-- Header avec ajout, export et retour au dashboard -->
+<div class="d-flex justify-content-between align-items-center mb-4 product-header">
+  <div class="header_titre">
+    <h1 class="h3 mb-0 text-light">
+      <i class="fas fa-box-open me-2 text-light"></i>Gestion des Produits
+    </h1>
+    <p class="text-muted mb-2">Gérez vos produits et leurs informations</p>
+  </div>
+  <div>
+    <a href="{% url 'accounts:product_add' %}" class="btn btn-primary me-2">
+      <i class="fas fa-plus me-1"></i>Ajouter un produit
+    </a>
+    <!-- Bouton Export unique avec dropdown -->
+    <div class="btn-group me-2">
+      <button
+        class="btn btn-success dropdown-toggle"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+      >
+        <i class="fas fa-file-export me-1"></i>Exporter
+    </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+          <a class="dropdown-item" href="{% url 'accounts:export_products_pdf' %}">
+            <i class="fas fa-file-pdf me-2 text-danger"></i>PDF
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item" href="{% url 'accounts:export_products_excel' %}">
+            <i class="fas fa-file-excel me-2 text-success"></i>Excel
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item" href="{% url 'accounts:export_products_word' %}">
+            <i class="fas fa-file-word me-2 text-primary"></i>Word
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item" href="{% url 'accounts:export_products_csv' %}">
+            <i class="fas fa-file-csv me-2 text-secondary"></i>TSV
+          </a>
+        </li>
+      </ul>
+    </div>
+    <a href="{% url 'core:dashboard' %}" class="btn btn-outline-light">
+      <i class="fas fa-home me-1"></i>Tableau de bord
+    </a>
+  </div>
+</div>
+
+  <style>
+    .product-header {
+        margin-top: -1rem; /* Ajustez la valeur selon le positionnement souhaité */
+    }
+    .header_titre{
+        margin-top: -1rem;
+    }
+    p{
+        font-size: 14px;
+        margin-left: 50px;
+    }
+  </style>
+
+  <!-- Statistiques rapides -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card border-left-primary shadow h-100 py-2">
+        <div class="card-body text-center">
+          <h6 class="text-primary mb-0">Total Produits</h6>
+          <h2 class="mb-0">{{ total }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-left-success shadow h-100 py-2">
+        <div class="card-body text-center">
+          <h6 class="text-success mb-0">Actifs</h6>
+          <h2 class="mb-0">{{ active }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-left-warning shadow h-100 py-2">
+        <div class="card-body text-center">
+          <h6 class="text-warning mb-0">Hors stock</h6>
+          <h2 class="mb-0">{{ out_of_stock }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-left-secondary shadow h-100 py-2">
+        <div class="card-body text-center">
+          <h6 class="text-secondary mb-0">Inactifs</h6>
+          <h2 class="mb-0">{{ inactive }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtres et recherche -->
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <input type="text"
+                 name="search"
+                 class="form-control"
+                 placeholder="Rechercher par nom…"
+                 value="{{ search_filter }}">
+        </div>
+        <div class="col-md-3">
+          <select name="category" class="form-select">
+            <option value="">Toutes les catégories</option>
+            {% for cat in search_form.fields.category.queryset %}
+              <option value="{{ cat.id }}"
+                      {% if category_filter|stringformat:"s" == cat.id|stringformat:"s" %}selected{% endif %}>
+                {{ cat.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select name="status" class="form-select">
+            <option value="">Tous les statuts</option>
+            {% for value,label in status_choices %}
+              <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="fas fa-search me-1"></i>Filtrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liste des produits -->
+  <div class="card shadow mb-4">
+    <div class="card-body text-primary">
+      <h6 class="card-title mb-3">
+        <i class="fas fa-list me-2 text-primary"></i>Liste des produits
+      </h6>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Nom</th>
+              <th>Catégorie</th>
+              <th>Prix</th>
+              <th>Stock</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+              <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category.name }}</td>
+                <td>{{ product.price }} €</td>
+                <td>{{ product.stock_quantity }}</td>
+                <td>
+                  {% if product.status == 'ACTIVE' %}
+                    <span class="badge bg-success">Actif</span>
+                  {% elif product.status == 'OUT_OF_STOCK' %}
+                    <span class="badge bg-warning">Rupture</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Inactif</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{% url 'accounts:product_detail' product.pk %}" class="btn btn-sm btn-info me-1">
+                    <i class="fas fa-eye"></i>
+                  </a>
+                  <a href="{% url 'accounts:product_edit' product.pk %}" class="btn btn-sm btn-warning me-1">
+                    <i class="fas fa-edit"></i>
+                  </a>
+                  <a href="{% url 'accounts:product_delete' product.pk %}" class="btn btn-sm btn-danger">
+                    <i class="fas fa-trash"></i>
+                  </a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">Aucun produit trouvé.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if is_paginated %}
+        <nav class="mt-3">
+          <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Précédent</a>
+              </li>
+            {% endif %}
+            <li class="page-item disabled">
+              <span class="page-link">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+            </li>
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Suivant</a>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+.product-header {
+  margin-top: -1rem;
+}
+.text-gray-800 { color: #5a5c69 !important; }
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  color: #fff;
+}
+.border-left-primary { border-left: .25rem solid #4e73df !important; }
+.border-left-success { border-left: .25rem solid #1cc88a !important; }
+.border-left-warning { border-left: .25rem solid #f6c23e !important; }
+.border-left-secondary { border-left: .25rem solid #858796 !important; }
+</style>
+{% endblock %}
