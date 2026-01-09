@@ -10698,3 +10698,1350 @@ Traceback (most recent call last):
   File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 47, in select_template
     raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
 django.template.exceptions.TemplateDoesNotExist: shop/product_detail.html
+INFO 2025-11-28 21:22:27,901 autoreload 23296 4060 Watching for file changes with StatReloader
+WARNING 2025-11-28 21:23:09,901 log 23296 23696 Not Found: /shop/login.html
+WARNING 2025-11-28 21:23:25,477 log 23296 23696 Not Found: /shop/login.html
+INFO 2025-11-28 21:33:41,327 autoreload 23296 4060 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-11-28 21:33:42,387 autoreload 6920 24856 Watching for file changes with StatReloader
+INFO 2025-11-28 21:34:21,905 autoreload 6920 24856 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-11-28 21:34:22,943 autoreload 10436 8512 Watching for file changes with StatReloader
+ERROR 2025-11-28 21:35:03,192 log 10436 25260 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 19, in shop_home
+    products = Product.objects.filter(is_active=True)[:20]
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\query.py", line 1481, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\query.py", line 1499, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\query.py", line 1506, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\sql\query.py", line 1643, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\sql\query.py", line 1675, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\sql\query.py", line 1523, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\sql\query.py", line 1330, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\sql\query.py", line 1802, in names_to_path
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Cannot resolve keyword 'is_active' into field. Choices are: cartitem, category, category_id, created_at, description, id, image, name, onlineorderitem, price, reviews, saleitem, status, stock_quantity, updated_at, wishlist_users
+INFO 2025-11-28 21:35:14,258 autoreload 10436 8512 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-11-28 21:35:14,959 autoreload 20156 20532 Watching for file changes with StatReloader
+INFO 2025-11-28 21:35:19,785 autoreload 20156 20532 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-11-28 21:35:20,559 autoreload 17376 22120 Watching for file changes with StatReloader
+WARNING 2025-11-28 21:35:37,932 log 17376 19748 Not Found: /shop/login.html
+INFO 2025-11-28 21:52:00,759 autoreload 2580 7884 Watching for file changes with StatReloader
+ERROR 2025-11-28 21:52:12,456 log 2580 4316 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'home' not found. 'home' is not a valid view function or pattern name.
+ERROR 2025-11-28 21:52:21,850 log 2580 4316 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'home' not found. 'home' is not a valid view function or pattern name.
+ERROR 2025-11-28 21:54:30,758 log 2580 16744 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'cart' not found. 'cart' is not a valid view function or pattern name.
+INFO 2025-11-28 22:10:35,564 autoreload 16268 2848 Watching for file changes with StatReloader
+ERROR 2025-11-28 22:10:43,286 log 16268 6088 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'home' not found. 'home' is not a valid view function or pattern name.
+ERROR 2025-11-28 22:10:52,090 log 16268 6208 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'home' not found. 'home' is not a valid view function or pattern name.
+ERROR 2025-11-28 22:17:28,109 log 16268 12564 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'cart' not found. 'cart' is not a valid view function or pattern name.
+WARNING 2025-11-28 22:23:10,278 log 16268 23504 Not Found: /favicon.ico
+ERROR 2025-11-28 22:37:26,120 log 16268 25268 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for '/shop/login/' not found. '/shop/login/' is not a valid view function or pattern name.
+INFO 2025-12-01 06:49:42,862 autoreload 27440 15792 Watching for file changes with StatReloader
+ERROR 2025-12-01 06:50:10,139 log 27440 17772 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'cart' not found. 'cart' is not a valid view function or pattern name.
+WARNING 2025-12-01 06:50:10,527 log 27440 17772 Not Found: /favicon.ico
+WARNING 2025-12-01 06:51:01,559 log 27440 12948 Not Found: /favicon.ico
+WARNING 2025-12-01 06:51:05,679 log 27440 22892 Not Found: /shop/login/
+INFO 2025-12-01 06:57:17,730 autoreload 27440 15792 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-01 06:57:19,623 autoreload 22544 13604 Watching for file changes with StatReloader
+INFO 2025-12-01 06:57:23,055 autoreload 22544 13604 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-01 06:57:24,780 autoreload 25476 24620 Watching for file changes with StatReloader
+INFO 2025-12-01 07:01:30,996 autoreload 25476 24620 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-01 07:01:32,656 autoreload 9860 22824 Watching for file changes with StatReloader
+WARNING 2025-12-01 07:04:01,100 log 9860 26680 Not Found: /shop/login/dashboard.html
+INFO 2025-12-01 07:05:26,019 autoreload 9860 22824 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-01 07:05:27,831 autoreload 20604 7056 Watching for file changes with StatReloader
+INFO 2025-12-01 07:06:26,198 autoreload 20604 7056 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-01 07:06:27,906 autoreload 14088 12080 Watching for file changes with StatReloader
+INFO 2025-12-01 07:06:31,269 autoreload 14088 12080 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-01 07:06:33,014 autoreload 15008 25396 Watching for file changes with StatReloader
+INFO 2025-12-01 07:06:36,221 autoreload 15008 25396 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-01 07:06:38,231 autoreload 7900 17696 Watching for file changes with StatReloader
+WARNING 2025-12-01 07:10:08,289 log 7900 19828 Not Found: /shop/login/dashboard.html
+INFO 2025-12-01 07:22:50,259 autoreload 7900 17696 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\store_manager\settings.py changed, reloading.
+INFO 2025-12-01 07:22:52,113 autoreload 26628 21808 Watching for file changes with StatReloader
+INFO 2025-12-01 07:22:55,181 autoreload 26628 21808 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\store_manager\settings.py changed, reloading.
+INFO 2025-12-01 07:22:56,819 autoreload 15796 11712 Watching for file changes with StatReloader
+INFO 2025-12-01 07:22:59,910 autoreload 15796 11712 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\store_manager\settings.py changed, reloading.
+INFO 2025-12-01 07:23:01,652 autoreload 24648 15332 Watching for file changes with StatReloader
+WARNING 2025-12-01 07:23:57,936 log 24648 10348 Not Found: /shop/login/dashboard.html
+INFO 2025-12-02 06:42:55,553 autoreload 4160 22208 Watching for file changes with StatReloader
+WARNING 2025-12-02 06:43:06,381 log 4160 27432 Not Found: /favicon.ico
+INFO 2025-12-02 07:55:38,208 autoreload 4160 22208 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-02 07:55:40,219 autoreload 11444 19960 Watching for file changes with StatReloader
+INFO 2025-12-02 07:55:43,825 autoreload 11444 19960 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-02 07:55:45,365 autoreload 12936 1572 Watching for file changes with StatReloader
+ERROR 2025-12-02 08:14:14,912 log 12936 7084 Internal Server Error: /shop/product/79/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/product_detail.html
+INFO 2025-12-05 06:42:06,421 autoreload 13916 12608 Watching for file changes with StatReloader
+WARNING 2025-12-05 06:42:19,308 log 13916 17792 Not Found: /favicon.ico
+ERROR 2025-12-05 06:42:55,346 log 13916 17792 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 226, in get
+    context = self.get_context_data(**kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 117, in get_context_data
+    wishlist = self.request.user.wishlist
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.wishlist.RelatedObjectDoesNotExist: User has no wishlist.
+WARNING 2025-12-05 06:44:15,514 log 13916 18364 Not Found: /favicon.ico
+ERROR 2025-12-05 06:45:56,806 log 13916 16004 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 226, in get
+    context = self.get_context_data(**kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 117, in get_context_data
+    wishlist = self.request.user.wishlist
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.wishlist.RelatedObjectDoesNotExist: User has no wishlist.
+ERROR 2025-12-05 06:45:58,083 log 13916 16004 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 226, in get
+    context = self.get_context_data(**kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 117, in get_context_data
+    wishlist = self.request.user.wishlist
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.wishlist.RelatedObjectDoesNotExist: User has no wishlist.
+WARNING 2025-12-05 06:45:58,442 log 13916 16004 Not Found: /favicon.ico
+ERROR 2025-12-05 06:47:41,668 log 13916 16004 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 226, in get
+    context = self.get_context_data(**kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 117, in get_context_data
+    wishlist = self.request.user.wishlist
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.wishlist.RelatedObjectDoesNotExist: User has no wishlist.
+ERROR 2025-12-05 06:47:43,621 log 13916 16004 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 226, in get
+    context = self.get_context_data(**kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 117, in get_context_data
+    wishlist = self.request.user.wishlist
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.wishlist.RelatedObjectDoesNotExist: User has no wishlist.
+ERROR 2025-12-05 06:48:48,826 log 13916 16392 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 226, in get
+    context = self.get_context_data(**kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 117, in get_context_data
+    wishlist = self.request.user.wishlist
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.wishlist.RelatedObjectDoesNotExist: User has no wishlist.
+INFO 2025-12-05 06:52:55,599 autoreload 13916 12608 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 06:52:58,619 autoreload 8548 6900 Watching for file changes with StatReloader
+INFO 2025-12-05 06:56:11,908 autoreload 8548 6900 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 06:56:13,953 autoreload 17584 8796 Watching for file changes with StatReloader
+ERROR 2025-12-05 06:56:20,558 log 17584 9616 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'profile' not found. 'profile' is not a valid view function or pattern name.
+ERROR 2025-12-05 06:56:23,376 log 17584 9616 Internal Server Error: /shop/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'profile' not found. 'profile' is not a valid view function or pattern name.
+INFO 2025-12-05 07:01:53,028 autoreload 17584 8796 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 07:01:54,982 autoreload 13764 2728 Watching for file changes with StatReloader
+INFO 2025-12-05 07:01:58,382 autoreload 13764 2728 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 07:02:00,305 autoreload 11160 17868 Watching for file changes with StatReloader
+INFO 2025-12-05 07:02:16,144 autoreload 11160 17868 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 07:02:18,293 autoreload 13584 16904 Watching for file changes with StatReloader
+INFO 2025-12-05 07:02:25,094 autoreload 13584 16904 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 07:02:27,047 autoreload 15476 15660 Watching for file changes with StatReloader
+INFO 2025-12-05 07:03:05,986 autoreload 15476 15660 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 07:03:08,820 autoreload 17648 4872 Watching for file changes with StatReloader
+INFO 2025-12-05 07:08:31,861 autoreload 17648 4872 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 07:08:34,825 autoreload 1492 8988 Watching for file changes with StatReloader
+ERROR 2025-12-05 07:09:05,395 log 1492 16552 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 489, in user_dashboard
+    customer = request.user.customer_profile
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.customer_profile.RelatedObjectDoesNotExist: User has no customer_profile.
+ERROR 2025-12-05 07:09:12,867 log 1492 16552 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 489, in user_dashboard
+    customer = request.user.customer_profile
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.customer_profile.RelatedObjectDoesNotExist: User has no customer_profile.
+ERROR 2025-12-05 07:12:10,489 log 1492 15588 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 489, in user_dashboard
+    customer = request.user.customer_profile
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.customer_profile.RelatedObjectDoesNotExist: User has no customer_profile.
+ERROR 2025-12-05 07:12:46,339 log 1492 15588 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 489, in user_dashboard
+    customer = request.user.customer_profile
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.customer_profile.RelatedObjectDoesNotExist: User has no customer_profile.
+ERROR 2025-12-05 07:16:05,289 log 1492 17320 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 489, in user_dashboard
+    customer = request.user.customer_profile
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 531, in __get__
+    raise self.RelatedObjectDoesNotExist(
+    ...<2 lines>...
+    )
+apps.accounts.models.User.customer_profile.RelatedObjectDoesNotExist: User has no customer_profile.
+INFO 2025-12-05 07:23:01,320 autoreload 1492 8988 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 07:23:03,651 autoreload 16784 1936 Watching for file changes with StatReloader
+ERROR 2025-12-05 07:23:38,478 log 16784 11328 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 528, in user_dashboard
+    return render(request, 'shop/user_dashboard.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/user_dashboard.html
+ERROR 2025-12-05 07:24:08,734 log 16784 11328 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 528, in user_dashboard
+    return render(request, 'shop/user_dashboard.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/user_dashboard.html
+ERROR 2025-12-05 07:24:22,795 log 16784 11328 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 528, in user_dashboard
+    return render(request, 'shop/user_dashboard.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/user_dashboard.html
+WARNING 2025-12-05 07:37:02,223 log 16784 18528 Not Found: /shop/dashboard/login.html
+WARNING 2025-12-05 07:37:30,855 log 16784 18528 Not Found: /shop/dashboard/login.html
+WARNING 2025-12-05 07:37:36,166 log 16784 18528 Not Found: /shop/dashboard/login.html
+WARNING 2025-12-05 07:37:43,527 log 16784 18528 Not Found: /shop/dashboard/login.html
+ERROR 2025-12-05 07:38:54,365 log 16784 18528 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 528, in user_dashboard
+    return render(request, 'shop/user_dashboard.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'user_profile' not found. 'user_profile' is not a valid view function or pattern name.
+WARNING 2025-12-05 07:39:08,642 log 16784 18528 Not Found: /shop/dashboard/login.html
+WARNING 2025-12-05 07:39:27,969 log 16784 18528 Not Found: /shop/dashboard/login.html
+WARNING 2025-12-05 07:39:40,380 log 16784 18528 Not Found: /shop/dashboard/login.html
+WARNING 2025-12-05 07:40:04,206 log 16784 18488 Not Found: /shop/dashboard/login.html
+ERROR 2025-12-05 07:49:35,540 log 16784 15684 Internal Server Error: /shop/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 528, in user_dashboard
+    return render(request, 'shop/user_dashboard.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'user_profile' not found. 'user_profile' is not a valid view function or pattern name.
+WARNING 2025-12-05 08:05:29,567 log 16784 14024 Not Found: /shop/dashboard/login.html
+INFO 2025-12-05 08:06:17,889 autoreload 16944 14012 Watching for file changes with StatReloader
+WARNING 2025-12-05 08:06:40,652 log 16944 12312 Not Found: /shop/dashboard/login.html
+INFO 2025-12-05 23:33:41,563 autoreload 16944 14012 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:33:46,874 autoreload 20356 1684 Watching for file changes with StatReloader
+INFO 2025-12-05 23:33:58,966 autoreload 20356 1684 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:34:01,498 autoreload 14824 4768 Watching for file changes with StatReloader
+INFO 2025-12-05 23:35:59,475 autoreload 14824 4768 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:36:01,937 autoreload 2364 13712 Watching for file changes with StatReloader
+INFO 2025-12-05 23:37:18,109 autoreload 2364 13712 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:37:20,561 autoreload 19156 9712 Watching for file changes with StatReloader
+INFO 2025-12-05 23:37:25,378 autoreload 19156 9712 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:37:27,903 autoreload 23496 22768 Watching for file changes with StatReloader
+INFO 2025-12-05 23:38:45,415 autoreload 23496 22768 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 23:38:47,674 autoreload 21552 12912 Watching for file changes with StatReloader
+INFO 2025-12-05 23:39:11,775 autoreload 21552 12912 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 23:39:13,911 autoreload 21496 7012 Watching for file changes with StatReloader
+INFO 2025-12-05 23:39:18,193 autoreload 21496 7012 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 23:39:20,953 autoreload 1748 18180 Watching for file changes with StatReloader
+INFO 2025-12-05 23:43:14,677 autoreload 1748 18180 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:43:17,021 autoreload 17992 14552 Watching for file changes with StatReloader
+INFO 2025-12-05 23:43:28,767 autoreload 17992 14552 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-05 23:43:30,762 autoreload 18492 2960 Watching for file changes with StatReloader
+INFO 2025-12-05 23:46:32,984 autoreload 18492 2960 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\urls.py changed, reloading.
+INFO 2025-12-05 23:46:35,305 autoreload 11300 23112 Watching for file changes with StatReloader
+INFO 2025-12-05 23:47:00,299 autoreload 11300 23112 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\urls.py changed, reloading.
+INFO 2025-12-05 23:47:03,008 autoreload 19268 15944 Watching for file changes with StatReloader
+INFO 2025-12-05 23:47:32,341 autoreload 19268 15944 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\urls.py changed, reloading.
+INFO 2025-12-05 23:47:34,924 autoreload 19956 16604 Watching for file changes with StatReloader
+INFO 2025-12-05 23:47:43,476 autoreload 19956 16604 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\urls.py changed, reloading.
+INFO 2025-12-05 23:47:45,929 autoreload 7272 23132 Watching for file changes with StatReloader
+INFO 2025-12-05 23:48:33,520 autoreload 7272 23132 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:48:36,273 autoreload 18520 23456 Watching for file changes with StatReloader
+INFO 2025-12-05 23:48:45,056 autoreload 18520 23456 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\urls.py changed, reloading.
+INFO 2025-12-05 23:48:47,147 autoreload 12784 13304 Watching for file changes with StatReloader
+INFO 2025-12-08 23:32:15,282 autoreload 23520 7388 Watching for file changes with StatReloader
+INFO 2025-12-09 00:16:04,593 autoreload 17360 13036 Watching for file changes with StatReloader
+INFO 2025-12-10 13:33:44,631 autoreload 10008 15320 Watching for file changes with StatReloader
+INFO 2025-12-12 22:20:44,439 autoreload 16672 8300 Watching for file changes with StatReloader
+WARNING 2025-12-12 22:21:06,794 log 16672 9036 Not Found: /favicon.ico
+INFO 2025-12-13 00:57:33,719 autoreload 9380 4012 Watching for file changes with StatReloader
+WARNING 2025-12-13 00:57:37,241 log 9380 6232 Not Found: /favicon.ico
+WARNING 2025-12-13 01:06:29,253 log 9380 17796 Not Found: /favicon.ico
+INFO 2025-12-13 20:05:08,589 autoreload 9084 13440 Watching for file changes with StatReloader
+WARNING 2025-12-13 21:05:24,637 log 9084 12048 Not Found: /favicon.ico
+WARNING 2025-12-15 06:49:26,807 log 9084 9644 Not Found: /favicon.ico
+INFO 2025-12-15 06:50:37,472 autoreload 22804 18592 Watching for file changes with StatReloader
+WARNING 2025-12-15 07:32:50,701 base 22804 1236 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-15 07:32:50,704 log 22804 1236 Method Not Allowed: /accounts/logout/
+ERROR 2025-12-15 07:33:03,565 log 22804 1236 Internal Server Error: /shop/profile/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 770, in user_profile
+    return render(request, 'shop/user_profile.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/user_profile.html
+INFO 2025-12-15 07:41:26,187 autoreload 20660 23296 Watching for file changes with StatReloader
+INFO 2025-12-15 07:43:30,649 autoreload 17632 15432 Watching for file changes with StatReloader
+WARNING 2025-12-15 07:44:14,123 base 17632 15144 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-15 07:44:14,126 log 17632 15144 Method Not Allowed: /accounts/logout/
+ERROR 2025-12-15 07:44:20,834 log 17632 15144 Internal Server Error: /shop/profile/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 770, in user_profile
+    return render(request, 'shop/user_profile.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/user_profile.html
+ERROR 2025-12-15 07:44:39,104 log 17632 15144 Internal Server Error: /shop/profile/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 770, in user_profile
+    return render(request, 'shop/user_profile.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/user_profile.html
+INFO 2025-12-15 07:59:01,156 autoreload 7028 7472 Watching for file changes with StatReloader
+WARNING 2025-12-15 07:59:14,933 base 7028 22744 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-15 07:59:14,936 log 7028 22744 Method Not Allowed: /accounts/logout/
+INFO 2025-12-15 08:12:17,451 autoreload 7028 7472 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\views.py changed, reloading.
+INFO 2025-12-15 08:12:20,037 autoreload 13900 21004 Watching for file changes with StatReloader
+INFO 2025-12-15 08:38:28,814 autoreload 16764 13992 Watching for file changes with StatReloader
+INFO 2025-12-15 08:44:46,310 autoreload 3224 22936 Watching for file changes with StatReloader
+INFO 2025-12-15 08:57:48,906 forms 3224 13796 Nouvel utilisateur créé: mama2 (Caissier)
+INFO 2025-12-16 08:59:32,354 autoreload 3224 22936 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\store_manager\settings.py changed, reloading.
+INFO 2025-12-16 08:59:37,898 autoreload 1752 22468 Watching for file changes with StatReloader
+INFO 2025-12-16 09:00:33,363 autoreload 1752 22468 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\store_manager\settings.py changed, reloading.
+INFO 2025-12-16 09:00:35,138 autoreload 5044 15616 Watching for file changes with StatReloader
+INFO 2025-12-16 09:18:10,873 autoreload 5044 15616 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\views.py changed, reloading.
+INFO 2025-12-16 09:18:12,969 autoreload 4788 4256 Watching for file changes with StatReloader
+INFO 2025-12-16 09:20:00,808 autoreload 4788 4256 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\middleware.py changed, reloading.
+INFO 2025-12-16 09:20:02,544 autoreload 17936 15240 Watching for file changes with StatReloader
+INFO 2025-12-18 04:24:20,424 autoreload 4684 14112 Watching for file changes with StatReloader
+WARNING 2025-12-18 04:24:29,568 log 4684 17044 Not Found: /favicon.ico
+WARNING 2025-12-18 04:27:47,849 log 4684 1360 Not Found: /favicon.ico
+ERROR 2025-12-18 04:28:43,461 log 4684 1360 Internal Server Error: /shop/login/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/login.html
+INFO 2025-12-18 05:22:33,724 autoreload 9552 9148 Watching for file changes with StatReloader
+INFO 2025-12-18 05:24:13,961 autoreload 14944 16880 Watching for file changes with StatReloader
+INFO 2025-12-18 05:28:01,901 autoreload 14944 16880 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\store_manager\settings.py changed, reloading.
+INFO 2025-12-18 05:28:03,755 autoreload 16768 9224 Watching for file changes with StatReloader
+WARNING 2025-12-18 05:30:35,877 base 16768 16836 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-18 05:30:35,880 log 16768 16836 Method Not Allowed: /accounts/logout/
+ERROR 2025-12-18 05:31:00,784 log 16768 16836 Internal Server Error: /shop/profile/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 887, in user_profile
+    return render(request, 'shop/user_profile.html', context)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/user_profile.html
+WARNING 2025-12-18 05:33:29,075 base 16768 16836 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-18 05:33:29,078 log 16768 16836 Method Not Allowed: /accounts/logout/
+WARNING 2025-12-18 05:34:21,326 base 16768 16836 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-18 05:34:21,329 log 16768 16836 Method Not Allowed: /accounts/logout/
+WARNING 2025-12-18 05:38:05,827 base 16768 16836 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-18 05:38:05,831 log 16768 16836 Method Not Allowed: /accounts/logout/
+INFO 2025-12-21 22:07:10,031 autoreload 13068 21856 Watching for file changes with StatReloader
+INFO 2025-12-21 22:07:28,090 autoreload 17124 7940 Watching for file changes with StatReloader
+INFO 2025-12-21 22:16:00,459 autoreload 19448 8232 Watching for file changes with StatReloader
+INFO 2025-12-21 22:16:36,010 autoreload 19448 8232 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-21 22:16:38,604 autoreload 7756 19764 Watching for file changes with StatReloader
+INFO 2025-12-21 22:16:53,058 autoreload 1216 20168 Watching for file changes with StatReloader
+WARNING 2025-12-21 22:17:38,347 base 1216 21756 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-21 22:17:38,349 log 1216 21756 Method Not Allowed: /accounts/logout/
+INFO 2025-12-21 22:22:31,670 autoreload 1216 20168 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-21 22:22:33,944 autoreload 2736 18984 Watching for file changes with StatReloader
+WARNING 2025-12-21 22:23:07,376 base 2736 22108 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-21 22:23:07,380 log 2736 22108 Method Not Allowed: /accounts/logout/
+WARNING 2025-12-21 22:23:59,432 base 2736 22108 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-21 22:23:59,435 log 2736 22108 Method Not Allowed: /accounts/logout/
+INFO 2025-12-21 22:47:32,517 autoreload 2736 18984 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\views.py changed, reloading.
+INFO 2025-12-21 22:47:35,322 autoreload 20604 16424 Watching for file changes with StatReloader
+WARNING 2025-12-21 22:47:50,751 base 20604 21676 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-21 22:47:50,754 log 20604 21676 Method Not Allowed: /accounts/logout/
+INFO 2025-12-21 22:49:03,054 autoreload 20604 16424 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\accounts\views.py changed, reloading.
+INFO 2025-12-21 22:49:04,921 autoreload 2660 17952 Watching for file changes with StatReloader
+WARNING 2025-12-21 22:50:39,197 base 2660 5356 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-21 22:50:39,201 log 2660 5356 Method Not Allowed: /accounts/logout/
+INFO 2025-12-25 18:08:53,695 autoreload 2660 17952 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py changed, reloading.
+INFO 2025-12-25 18:08:59,027 autoreload 15528 10476 Watching for file changes with StatReloader
+INFO 2025-12-25 18:18:13,610 autoreload 15528 10476 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\forms.py changed, reloading.
+INFO 2025-12-25 18:18:15,712 autoreload 26420 22628 Watching for file changes with StatReloader
+INFO 2025-12-25 18:18:20,385 autoreload 26420 22628 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\forms.py changed, reloading.
+INFO 2025-12-25 18:18:22,224 autoreload 22840 4584 Watching for file changes with StatReloader
+INFO 2025-12-25 18:29:08,399 autoreload 22840 4584 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\forms.py changed, reloading.
+INFO 2025-12-25 18:29:10,167 autoreload 24612 7400 Watching for file changes with StatReloader
+INFO 2025-12-25 22:45:53,348 autoreload 17664 2184 Watching for file changes with StatReloader
+INFO 2025-12-26 00:33:01,516 autoreload 17072 25472 Watching for file changes with StatReloader
+INFO 2025-12-26 01:02:59,020 autoreload 17072 25472 C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\forms.py changed, reloading.
+INFO 2025-12-26 01:03:01,066 autoreload 15328 14372 Watching for file changes with StatReloader
+WARNING 2025-12-26 01:03:45,007 base 15328 15636 Method Not Allowed (POST): /accounts/logout/
+WARNING 2025-12-26 01:03:45,009 log 15328 15636 Method Not Allowed: /accounts/logout/
+ERROR 2025-12-26 01:25:44,977 log 15328 5796 Internal Server Error: /shop/login/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 59, in get
+    return render(request, self.template_name, {'form': form})
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/login.html
+ERROR 2025-12-26 01:27:16,583 log 15328 5796 Internal Server Error: /shop/login/
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\apps\shop\views.py", line 59, in get
+    return render(request, self.template_name, {'form': form})
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\Downloads\store_manager_project_with_password_reset_again - Copie\venv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/login.html
+INFO 2026-01-08 21:51:49,091 autoreload 14404 13320 Watching for file changes with StatReloader
+INFO 2026-01-08 21:52:00,565 autoreload 26320 21108 Watching for file changes with StatReloader
+INFO 2026-01-09 22:04:56,415 autoreload 10280 17260 Watching for file changes with StatReloader
+WARNING 2026-01-09 22:07:18,737 log 10280 19068 Not Found: /api/logout/

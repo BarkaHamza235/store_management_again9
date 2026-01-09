@@ -2018,52 +2018,463 @@ body {
 
 </style>
 
-<!-- Header Jumia Style -->
-<header class="jumia-header">
-  <div class="header-content">
-    <!-- Logo -->
-    <div class="jumia-logo">
-      JUMIA<span class="star">★</span>
-    </div>
+<!-- ✅ HEADER DROPDOWN CORRIGÉ - À COLLER DANS shop_home.html -->
+<!-- Ce header fonctionne INDÉPENDAMMENT de base.html et ses CSS -->
 
-    <!-- Search Bar -->
-    <div class="header-search">
-      <form method="get" style="display: flex; flex: 1; align-items: center; gap: 12px;">
-        <div class="search-input-wrapper">
-          <i class="fas fa-search search-icon"></i>
-          <input type="text" name="q" placeholder="Cherchez un produit, une marque ou une categorie" value="{{ search_query }}">
+<header class="jumia-header-fixed">
+    <div class="header-content-fixed">
+        <!-- Logo -->
+        <div class="jumia-logo-fixed">
+            JUMIA<span class="star-fixed">★</span>
         </div>
-        <button type="submit" class="header-search-btn">
-          Rechercher
-        </button>
-      </form>
+
+        <!-- Search Bar -->
+        <div class="header-search-fixed">
+            <form method="get" style="display: flex; flex: 1; align-items: center; gap: 12px;">
+                <div class="search-input-wrapper-fixed">
+                    <i class="fas fa-search search-icon-fixed"></i>
+                    <input type="text" name="q" placeholder="Cherchez un produit, une marque ou une categorie">
+                </div>
+                <button type="submit" class="header-search-btn-fixed">Rechercher</button>
+            </form>
+        </div>
+
+        <!-- Actions -->
+        <div class="header-actions-fixed">
+            <!-- Profil Utilisateur avec Dropdown -->
+            {% if user.is_authenticated %}
+                <div class="user-dropdown-fixed" data-dropdown>
+                    <button class="user-menu-btn-fixed" id="userMenuBtn">
+                        <div class="user-avatar-fixed">{{ user.first_name|first|upper }}</div>
+                        <span>{{ user.first_name|truncatechars:10 }}</span>
+                        <i class="fas fa-chevron-down" style="font-size: 11px;"></i>
+                    </button>
+
+                    <!-- Dropdown Menu - POSITIONNEMENT FIXE -->
+                    <div class="dropdown-menu-fixed" id="dropdownMenu">
+                        <div class="user-name-fixed">
+                            <i class="fas fa-user"></i>
+                            {{ user.first_name }} {{ user.last_name }}
+                        </div>
+
+                        <a href="{% url 'shop:user_profile' %}" class="dropdown-link-fixed">
+                            <i class="fas fa-id-card"></i> Mon Profil
+                        </a>
+
+                        <a href="{% url 'shop:user_dashboard' %}" class="dropdown-link-fixed">
+                            <i class="fas fa-chart-line"></i> Tableau de Bord
+                        </a>
+
+                        <div class="dropdown-divider-fixed"></div>
+
+                        <form method="post" action="{% url 'accounts:logout' %}" style="margin: 0;">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-logout-fixed">
+                                <i class="fas fa-sign-out-alt"></i> Déconnexion
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <a href="/shop/login/" class="header-link-fixed">
+                    <i class="far fa-user"></i>
+                    <span>Se connecter</span>
+                </a>
+            {% endif %}
+
+            <!-- Aide -->
+            <a href="/" class="header-link-fixed">
+                <i class="far fa-question-circle"></i>
+                <span>Aide</span>
+            </a>
+
+            <!-- Panier -->
+            <a href="{% url 'shop:user_dashboard' %}" class="header-link-fixed cart-link-fixed">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Panier</span>
+                <span class="cart-count-fixed">{{ request.user.cart.items.count|default:0 }}</span>
+            </a>
+        </div>
     </div>
-
-    <!-- Actions -->
-    <div class="header-actions">
-      <!-- Account -->
-      <a href="login.html" class="header-link">
-        <i class="far fa-user"></i>
-        <span>Se connecter</span>
-        <i class="fas fa-chevron-down dropdown-icon"></i>
-      </a>
-
-      <!-- Help -->
-      <a href="#" class="header-link">
-        <i class="far fa-question-circle"></i>
-        <span>Aide</span>
-        <i class="fas fa-chevron-down dropdown-icon"></i>
-      </a>
-
-      <!-- Cart -->
-      <a href="dashboard.html" class="header-link cart-link">
-        <i class="fas fa-shopping-cart"></i>
-        <span>Panier</span>
-        <span class="cart-count">0</span>
-      </a>
-    </div>
-  </div>
 </header>
+
+<style>
+  
+/* ========== CSS HEADER CORRIGÉ - DROPDOWN QUI FONCTIONNE ========== */
+
+/* Container du header */
+.jumia-header-fixed {
+    background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1.5px solid rgba(255, 153, 0, 0.15);
+    width: 100%;
+}
+
+.jumia-header-fixed::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff9900, transparent);
+    box-shadow: 0 0 15px rgba(255, 153, 0, 0.3);
+}
+
+.header-content-fixed {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Logo */
+.jumia-logo-fixed {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    color: #000;
+    min-width: 100px;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.jumia-logo-fixed .star-fixed {
+    color: #ff9900;
+    margin-left: 4px;
+    font-size: 28px;
+}
+
+/* Search Bar */
+.header-search-fixed {
+    flex: 1;
+    max-width: 600px;
+    margin-left: 12px;
+}
+
+.header-search-fixed form {
+    display: flex !important;
+    gap: 10px !important;
+}
+
+.search-input-wrapper-fixed {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 2px solid rgba(255, 153, 0, 0.1);
+    border-radius: 10px;
+    padding: 0 14px;
+    transition: all 0.3s;
+    height: 42px;
+}
+
+.search-input-wrapper-fixed:focus-within {
+    border-color: #ff9900;
+    box-shadow: 0 6px 20px rgba(255, 153, 0, 0.15);
+}
+
+.search-icon-fixed {
+    color: #999;
+    font-size: 16px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    transition: color 0.3s;
+}
+
+.search-input-wrapper-fixed:focus-within .search-icon-fixed {
+    color: #ff9900;
+    transform: scale(1.1);
+}
+
+.header-search-fixed input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-size: 14px;
+    outline: none;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+.header-search-fixed input::placeholder {
+    color: #ccc;
+}
+
+/* Search Button */
+.header-search-btn-fixed {
+    padding: 0 28px;
+    background: linear-gradient(135deg, #ff9900 0%, #ff7700 100%);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+    height: 42px;
+    box-shadow: 0 4px 12px rgba(255, 153, 0, 0.25);
+}
+
+.header-search-btn-fixed:hover {
+    background: linear-gradient(135deg, #ffaa1a 0%, #ff8800 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 153, 0, 0.35);
+}
+
+/* Header Actions */
+.header-actions-fixed {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+    position: relative;
+    z-index: 100;
+}
+
+.header-link-fixed {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 8px 12px;
+    border-radius: 8px;
+    position: relative;
+    white-space: nowrap;
+}
+
+.header-link-fixed:hover {
+    color: #ff9900;
+    background: rgba(255, 153, 0, 0.05);
+}
+
+.header-link-fixed i:first-child {
+    font-size: 16px;
+    transition: transform 0.3s;
+}
+
+.header-link-fixed:hover i:first-child {
+    transform: scale(1.15) rotate(8deg);
+}
+
+/* Cart Count */
+.cart-link-fixed {
+    position: relative;
+}
+
+.cart-count-fixed {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background: linear-gradient(135deg, #ff9900 0%, #ff7700 100%);
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(255, 153, 0, 0.3);
+    animation: cartPulseFix 2s ease-in-out infinite;
+}
+
+@keyframes cartPulseFix {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ========== DROPDOWN - LA CLÉ DU SUCCÈS ========== */
+
+.user-dropdown-fixed {
+    position: relative;
+    display: inline-block;
+    z-index: 2000;
+}
+
+.user-menu-btn-fixed {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 0;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.user-menu-btn-fixed:hover {
+    background: transparent;
+}
+
+.user-menu-btn-fixed:hover .user-avatar-fixed {
+    box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+    transform: scale(1.08);
+}
+
+.user-avatar-fixed {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #ff9900 0%, #ff6600 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(255, 153, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ✅ DROPDOWN MENU - POSITIONING ABSOLU DANS RELATIVE ✅ */
+.dropdown-menu-fixed {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    background: white;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    min-width: 250px;
+    z-index: 9999;
+    overflow: visible;  /* ✅ PAS D'OVERFLOW HIDDEN */
+    animation: dropdownInFix 0.2s ease-out;
+}
+
+@keyframes dropdownInFix {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-menu-fixed.active {
+    display: block;
+}
+
+.user-name-fixed {
+    padding: 14px 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    border-bottom: 1.5px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 153, 0, 0.03);
+    font-size: 13px;
+}
+
+.user-name-fixed i {
+    color: #ff9900;
+    font-size: 14px;
+}
+
+.dropdown-link-fixed,
+.dropdown-logout-fixed {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.dropdown-link-fixed:hover,
+.dropdown-logout-fixed:hover {
+    background: rgba(255, 153, 0, 0.08);
+    color: #ff9900;
+    padding-left: 20px;
+}
+
+.dropdown-link-fixed i,
+.dropdown-logout-fixed i {
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.dropdown-logout-fixed {
+    color: #ff6600;
+}
+
+.dropdown-divider-fixed {
+    height: 1px;
+    background: #f0f0f0;
+    margin: 4px 0;
+}
+</style>
+
+<script>
+// ========== USER MENU DROPDOWN ========== 
+document.addEventListener('DOMContentLoaded', function() {
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const userDropdown = document.querySelector('[data-dropdown]');
+
+    if (userMenuBtn && dropdownMenu && userDropdown) {
+        // Toggle dropdown au click
+        userMenuBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        // Fermer dropdown si click en dehors
+        document.addEventListener('click', function(e) {
+            if (!userDropdown.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+
+        // Fermer au click sur un lien du dropdown
+        const dropdownLinks = dropdownMenu.querySelectorAll('a, button[type="submit"]');
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                dropdownMenu.classList.remove('active');
+            });
+        });
+    }
+});
+</script>
 
 <!-- Top Promo Bar -->
 <div class="promo-bar">

@@ -1,15 +1,19 @@
 from pathlib import Path
 import os
 
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 # Assure l'existence du répertoire des logs
 LOGS_DIR = BASE_DIR / "logs"
 LOGS_DIR.mkdir(exist_ok=True)
 
+
 SECRET_KEY = 'django-insecure-your-secret-key-change-in-production'
 DEBUG = True
 ALLOWED_HOSTS = []
+
 
 # Applications du projet
 INSTALLED_APPS = [
@@ -21,16 +25,20 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+
     # Tiers
     'crispy_forms',
     'crispy_bootstrap5',
+
 
     # Projet
     'apps.accounts.apps.AccountsConfig',
     'apps.core',
     'apps.shop.apps.ShopConfig',
 
+
 ]
+
 
 
 
@@ -44,7 +52,11 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
+
+
 ROOT_URLCONF = 'store_manager.urls'
+
 
 TEMPLATES = [
     {
@@ -63,7 +75,9 @@ TEMPLATES = [
     },
 ]
 
+
 WSGI_APPLICATION = 'store_manager.wsgi.application'
+
 
 DATABASES = {
     'default': {
@@ -83,6 +97,7 @@ DATABASES = {
     }
 }
 
+
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -90,38 +105,43 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
+
 LANGUAGE_CODE = 'fr-fr'
 TIME_ZONE = 'Africa/Dakar'
 USE_I18N = True
 USE_TZ = True
+
 
 # Static files (CSS, JavaScript, images)
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+
 # Media files (uploads)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / "media"
 
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
 
 # Auth utilisateur personnalisé
 AUTH_USER_MODEL = 'accounts.User'
 
-# Login/Logout URLs avec namespaces corrects
-LOGIN_URL = 'accounts:login'             # /accounts/login/
-LOGIN_REDIRECT_URL = 'core:home'         # /core/home/
-LOGOUT_REDIRECT_URL = 'accounts:login'   # /accounts/login/
+
+# ==================== LOGIN/LOGOUT REDIRECT ====================
+LOGIN_URL = 'shop:login'                    # Si non authentifié, aller à /shop/login/
+LOGIN_REDIRECT_URL = 'shop:shop_home'       # Après connexion, aller à /shop/
+LOGOUT_REDIRECT_URL = 'shop:shop_home'      # Après logout, aller à /shop/
+
 
 # Crispy Forms
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
-# Configuration EMAIL pour développement (console)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-# Pour production avec Gmail, décommentez et configurez:
+# ==================== EMAIL CONFIGURATION ====================
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
@@ -129,6 +149,7 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'barkahamza454@gmail.com'
 EMAIL_HOST_PASSWORD = 'ptam jrxs dfvc nahw'
 DEFAULT_FROM_EMAIL = 'Store Manager <barkahamza454@gmail.com>'
+
 
 # Messages framework
 from django.contrib.messages import constants as messages
@@ -139,6 +160,7 @@ MESSAGE_TAGS = {
     messages.WARNING: 'warning',
     messages.ERROR: 'danger',
 }
+
 
 # Logging
 LOGGING = {

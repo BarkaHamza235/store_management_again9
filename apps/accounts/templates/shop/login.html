@@ -569,7 +569,7 @@
 
                 showAlert('✓ Connexion réussie! Redirection...', 'success');
                 setTimeout(() => {
-                    window.location.href = 'dashboard.html';
+                    window.location.href = '/shop/';  // Redirection Django vers la home de la shop
                 }, 1500);
             } else {
                 showAlert('Email ou mot de passe incorrect', 'error');
@@ -640,7 +640,7 @@
 
             showAlert('✓ Compte créé avec succès! Redirection...', 'success');
             setTimeout(() => {
-                window.location.href = 'dashboard.html';
+                window.location.href = '/shop/';  // Redirection Django vers la home de la shop
             }, 1500);
         });
 

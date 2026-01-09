@@ -56,6 +56,8 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            text-decoration: none;
+            cursor: pointer;
         }
 
         .header-right {
@@ -88,6 +90,7 @@
             justify-content: center;
             color: white;
             font-weight: 900;
+            font-size: 14px;
         }
 
         .btn-logout {
@@ -99,6 +102,9 @@
             font-size: 13px;
             color: var(--text-dark);
             transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .btn-logout:hover {
@@ -326,6 +332,16 @@
             color: #1e40af;
         }
 
+        .status-confirmed {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+
+        .status-shipped {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+
         /* BUTTONS */
         .btn {
             padding: 8px 15px;
@@ -460,9 +476,12 @@
                 <div class="user-avatar" id="userInitials">JD</div>
                 <span id="userName">User</span>
             </div>
-            <button class="btn-logout" onclick="logout()">
-                <i class="fas fa-sign-out-alt"></i> Déconnexion
-            </button>
+            <form method="post" action="/api/logout/" style="display:inline;" id="logoutForm">
+                <input type="hidden" name="csrfmiddlewaretoken" id="csrfToken" value="">
+                <button type="submit" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </form>
         </div>
     </header>
 
@@ -515,7 +534,7 @@
                         <div class="stat-icon spent">
                             <i class="fas fa-money-bill-wave"></i>
                         </div>
-                        <div class="stat-value" id="totalSpent">0 FCFA</div>
+                        <div class="stat-value" id="totalSpent">0 DA</div>
                         <div class="stat-label">Dépensé</div>
                     </div>
                     <div class="stat-card">
@@ -630,11 +649,34 @@
     </div>
 
     <script>
+        // GET CSRF TOKEN FROM COOKIE
+        function getCsrfTokenFromCookie() {
+            const name = 'csrftoken';
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // SET CSRF TOKEN IN FORM
+        document.addEventListener('DOMContentLoaded', () => {
+            const csrftoken = getCsrfTokenFromCookie();
+            document.getElementById('csrfToken').value = csrftoken;
+        });
+
         // CHECK USER LOGIN
         window.addEventListener('load', () => {
             const currentUser = JSON.parse(localStorage.getItem('currentUser'));
             if (!currentUser) {
-                window.location.href = 'login.html';
+                window.location.href = '/accounts/login/';
                 return;
             }
 
@@ -656,9 +698,9 @@
             document.getElementById('totalOrders').textContent = orders.length;
             
             const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
-            document.getElementById('totalSpent').textContent = `${totalSpent.toLocaleString()} FCFA`;
+            document.getElementById('totalSpent').textContent = `${totalSpent.toLocaleString()} DA`;
 
-            const pending = orders.filter(o => o.status === 'pending').length;
+            const pending = orders.filter(o => o.status === 'PENDING').length;
             document.getElementById('pendingOrders').textContent = pending;
 
             // RECENT ORDERS TABLE
@@ -687,11 +729,11 @@
                     <tbody>
                         ${recentOrders.map(order => `
                             <tr>
-                                <td>#${order.id}</td>
-                                <td>${new Date(order.date).toLocaleDateString('fr-FR')}</td>
-                                <td>${order.total} FCFA</td>
+                                <td><strong>${order.order_number}</strong></td>
+                                <td>${new Date(order.created_at).toLocaleDateString('fr-FR')}</td>
+                                <td>${order.total_amount} DA</td>
                                 <td>
-                                    <span class="status-badge status-${order.status}">
+                                    <span class="status-badge status-${order.status.toLowerCase()}">
                                         ${getStatusLabel(order.status)}
                                     </span>
                                 </td>
@@ -731,12 +773,12 @@
                     <tbody>
                         ${orders.map(order => `
                             <tr>
-                                <td>#${order.id}</td>
-                                <td>${new Date(order.date).toLocaleDateString('fr-FR')}</td>
+                                <td><strong>${order.order_number}</strong></td>
+                                <td>${new Date(order.created_at).toLocaleDateString('fr-FR')}</td>
                                 <td>${order.items?.length || 0}</td>
-                                <td>${order.total} FCFA</td>
+                                <td>${order.total_amount} DA</td>
                                 <td>
-                                    <span class="status-badge status-${order.status}">
+                                    <span class="status-badge status-${order.status.toLowerCase()}">
                                         ${getStatusLabel(order.status)}
                                     </span>
                                 </td>
@@ -752,7 +794,7 @@
             document.getElementById('profileFirstName').textContent = user.firstName;
             document.getElementById('profileLastName').textContent = user.lastName;
             document.getElementById('profileEmail').textContent = user.email;
-            document.getElementById('profilePhone').textContent = user.phone;
+            document.getElementById('profilePhone').textContent = user.phone || '-';
             document.getElementById('profileJoinDate').textContent = 
                 new Date(user.createdAt).toLocaleDateString('fr-FR');
         }
@@ -760,9 +802,10 @@
         // GET STATUS LABEL
         function getStatusLabel(status) {
             const labels = {
-                delivered: '✓ Livré',
-                pending: '⏳ En attente',
-                processing: '🔄 En cours'
+                'DELIVERED': '✓ Livrée',
+                'PENDING': '⏳ En attente',
+                'CONFIRMED': '🔄 Confirmée',
+                'SHIPPED': '📦 Expédiée'
             };
             return labels[status] || status;
         }
@@ -788,14 +831,6 @@
                 if (page === 'orders') loadOrdersPage(currentUser);
             });
         });
-
-        // LOGOUT
-        function logout() {
-            if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
-                localStorage.removeItem('currentUser');
-                window.location.href = 'login.html';
-            }
-        }
     </script>
 </body>
 </html>
